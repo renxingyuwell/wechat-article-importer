@@ -1,0 +1,88 @@
+{
+  "version": "2.0.0",
+  "_comment": "WeChat Article Importer 配置文件模板。复制此文件为 config.json 并填入你的配置。",
+
+  "ima": {
+    "_comment": "IMA 知识库配置",
+    "knowledge_base_id": "你的知识库ID",
+    "knowledge_base_name": "你的知识库名称",
+    "pdf_folder_name": "PDF论文",
+    "credentials": {
+      "_comment": "凭证优先级: 环境变量 > 配置文件 > ~/.config/ima/",
+      "client_id_env": "IMA_OPENAPI_CLIENTID",
+      "api_key_env": "IMA_OPENAPI_APIKEY",
+      "client_id_file": "~/.config/ima/client_id",
+      "api_key_file": "~/.config/ima/api_key"
+    }
+  },
+
+  "paths": {
+    "_comment": "工具路径配置。留空则自动从 PATH 中查找",
+    "node": "",
+    "python": "",
+    "markitdown": "",
+    "scansci_pdf": "",
+    "ima_skill_dir": "",
+    "output_dir": "./output"
+  },
+
+  "scansci_pdf": {
+    "_comment": "scansci-pdf 下载配置",
+    "default_strategy": "oa_first",
+    "bibtex": true,
+    "min_file_size_kb": 100,
+    "max_file_size_mb": 50,
+    "retry_without_strategy": true,
+    "timeout_seconds": 120
+  },
+
+  "classification": {
+    "_comment": "文章分类配置",
+    "chinese_journal_threshold": 1,
+    "template_match_threshold": 2,
+    "weak_signal_threshold": 2,
+    "ask_user_on_ambiguous": true
+  },
+
+  "chinese_journals": {
+    "_comment": "中文期刊列表（可通过配置扩展）",
+    "journals": [
+      "中国科学", "科学通报", "化学学报", "有机化学", "物理化学学报",
+      "分析化学", "高等学校化学学报", "无机化学学报", "应用化学",
+      "催化学报", "药学学报", "中国化学", "中国药理学通报",
+      "生物化学与生物物理进展", "遗传", "细胞研究", "Cell Research",
+      "分子植物", "Molecular Plant", "中华医学杂志", "中国药理学报",
+      "化工学报", "中国科学: 化学", "中国科学: 生命科学",
+      "中国科学: 数学", "中国科学: 物理学", "中国科学: 信息科学",
+      "物理学报", "化学进展", "生物工程学报", "微生物学报",
+      "植物学报", "动物学报", "生态学报", "环境科学学报"
+    ],
+    "auto_detect_patterns": [
+      "中国科学:", "学报", "中华", "中国"
+    ]
+  },
+
+  "templates": {
+    "_comment": "笔记模板配置",
+    "match_threshold": 2,
+    "default_template": "general",
+    "custom_templates_dir": ""
+  },
+
+  "cleanup": {
+    "_comment": "文件清理配置",
+    "enabled": true,
+    "use_trash": true,
+    "backup_before_delete": true,
+    "backup_dir": "./.backup",
+    "confirm_before_delete": false
+  },
+
+  "output": {
+    "_comment": "输出配置",
+    "progress_reporting": true,
+    "summary_table": true,
+    "save_bibtex": true,
+    "note_language": "zh"
+  }
+}
